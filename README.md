@@ -1,3 +1,5 @@
+![Build Status](https://img.shields.io/github/actions/workflow/status/L8ab/ecommerce-platform/ci.yml?branch=main) ![License](https://img.shields.io/github/license/L8ab/ecommerce-platform)
+
 # E-Commerce Platform
 
 A modern, full-featured e-commerce platform built with Node.js, Express, and MongoDB.
@@ -82,3 +84,7 @@ docker-compose up
 ---
 
 **POWERED BY L8AB SYSTEMS**
+
+
+## Structure
+This repository is configured with enterprise standards, CI pipelines, and a structured codebase.
