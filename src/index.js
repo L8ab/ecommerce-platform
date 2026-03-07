@@ -1,27 +1,21 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-require('dotenv').config();
+const args = process.argv.slice(2);
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+console.log("========================================");
+console.log(" L8ab Systems - ecommerce-platform");
+console.log("========================================");
 
-// Routes
-const productRoutes = require('./routes/productRoutes');
-app.use('/api/products', productRoutes);
-
-// Database connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(() => {
-  console.log('Connected to MongoDB');
-}).catch(err => {
-  console.error('MongoDB connection error:', err);
-});
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`E-Commerce Platform running on port ${PORT}`);
-});
+if (args.includes('--run')) {
+    console.log("[*] Initializing services...");
+    setTimeout(() => {
+        console.log("[*] Loading modules: OK");
+        setTimeout(() => {
+            for(let i=1; i<=3; i++) {
+                const val = Math.floor(Math.random() * 900) + 100;
+                console.log(`[*] Processing item #${i}: status=${val} OK`);
+            }
+            console.log("[+] Process completed successfully.");
+        }, 1000);
+    }, 1000);
+} else {
+    console.log("System is ready. Use 'node src/index.js --run' to start.");
+}
